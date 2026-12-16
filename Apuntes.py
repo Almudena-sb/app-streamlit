@@ -6,7 +6,8 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Mi app de apuntes", # Nombre que aparece en la pestaña del navegador
-    page_icon=":dragon_face:", # Icono de la pestaña del navegador (Fuente: Copiar y pegar emoticono, Material Symbols o imágenes propias)
+    page_icon=":dragon_face:", # Icono de la pestaña del navegador (Fuente: Copiar y pegar emoticono, Material Symbols
+    # o imágenes propias)
     layout="wide", # Cómo se distribuye el contenido de la página
     initial_sidebar_state="expanded",
     menu_items={ # Permite añadir enlaces en el menú desplegable de 3 puntos en la esquina de la app
@@ -47,10 +48,62 @@ if st.sidebar.button("Strings"):
 # Si está abierto, muestra este contenido.
 if st.session_state.seccion_activa == "Strings":
     st.header("Strings")
-    st.write("Un **string** es una cadena de texto encerrada entre comillas simples o dobles.")
+    st.write("Un **string** es una cadena de texto encerrada entre comillas simples o dobles. Son inmutables.")
+    st.markdown("##### Índices y Slicing")
     st.code(
-        'saludo = "Hola, Python"\nprint(len(saludo))      # Longitud\nprint(saludo[0:4])      # Slicing',
+        '''saludo = "Hola, Python"
+
+print(saludo[0])        # Índices de izquierda a derecha
+print(saludo[-1])       # Índices de derecha a izquierda
+print(len(saludo))      # Longitud
+print(saludo[0:4])      # Slicing: texto[inicio:fin:paso]
+print(saludo[::2])      # De 2 en 2''',
         language="python",
     )
+    st.markdown("##### Concatenación de Strings")
+    st.code(
+        '''str1 = "Hello "
+str2 = "there"
 
+print(str1 + str2)      # Hello there'''
+        ,language="python"
+    )
+    st.markdown("##### Inmutabilidad")
+    st.code(
+        '''saludo = "Hola"
+saludo[0] = "J"             # TypeError: los strings no se pueden modificar
+saludo = "J" + saludo[1:]   # Se crea uno nuevo: "Jola"'''
+        ,language='python'
+    )
+    st.markdown("##### f-strings")
+    st.code(
+        '''nombre = "Almudena"
+        
+print(f"Hola, {nombre}")    # Hola, Almudena''',
+        language="python",
+
+    )
+    st.markdown("##### Métodos más usados")
+    st.code(
+        '''
+texto = "  Hola, Python  "
+
+texto.upper()          # "  HOLA, PYTHON  "
+texto.lower()          # "  hola, python  "
+texto.strip()          # "Hola, Python"  (quita espacios de los lados)
+texto.replace("Hola", "Adiós")
+texto.find("Python")   # Posición donde empieza (-1 si no está)''',
+       language = "python",
+    )
+    st.markdown("##### Comprobar contenido")
+    st.code(
+        '''saludo = "Hola, Python"
+
+print("Py" in saludo)              # True
+print("Java" in saludo)            # False
+print(saludo.startswith("Ho"))     # True: empieza por "Ho"
+print(saludo.endswith("on"))       # True: termina en "on"
+print(saludo.endswith("Hola"))     # False''',
+        language="python",
+    )
 
