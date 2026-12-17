@@ -53,11 +53,13 @@ if st.session_state.seccion_activa == "Strings":
     st.code(
         '''saludo = "Hola, Python"
 
-print(saludo[0])        # Índices de izquierda a derecha
-print(saludo[-1])       # Índices de derecha a izquierda
-print(len(saludo))      # Longitud
-print(saludo[0:4])      # Slicing: texto[inicio:fin:paso]
-print(saludo[::2])      # De 2 en 2''',
+print(saludo[0])        # H (Índices de izquierda a derecha empieza por 0)
+print(saludo[-1])       # n (Índices de derecha a izquierda empieza por -1)
+print(len(saludo))      # 12 (Longitud)
+print(saludo[0:4])      # Hola (Slicing, no incluye el 4: texto[inicio:fin:paso])
+print(saludo[::2])      # De 2 en 2
+print("a,b,c".split(","))         # ["a", "b", "c"]
+print("-".join(["a", "b", "c"]))  # "a-b-c"''',
         language="python",
     )
     st.markdown("##### Concatenación de Strings")
@@ -72,27 +74,33 @@ print(str1 + str2)      # Hello there'''
     st.code(
         '''saludo = "Hola"
 saludo[0] = "J"             # TypeError: los strings no se pueden modificar
-saludo = "J" + saludo[1:]   # Se crea uno nuevo: "Jola"'''
+saludo = "J" + saludo[1:]   # "Jola" (Se crea uno nuevo) '''
         ,language='python'
     )
     st.markdown("##### f-strings")
+    st.write("*formatted string literal*. Se escribe f delante del string y cualquier expresión válida de Python "
+             "colocada dentro de {} se evalúa al momento de crear la cadena y su resultado se convierte a texto"
+             " e inserta en ese lugar.")
     st.code(
         '''nombre = "Almudena"
+precio = 3.14159        
         
-print(f"Hola, {nombre}")    # Hola, Almudena''',
+print(f"Hola, {nombre}")       # Hola, Almudena
+print(f"Doble: {precio * 2}")  # Se pueden hacer cálculos dentro de { }''',
         language="python",
 
     )
     st.markdown("##### Métodos más usados")
     st.code(
-        '''
-texto = "  Hola, Python  "
+        '''texto = "  Hola, Python  "
 
-texto.upper()          # "  HOLA, PYTHON  "
-texto.lower()          # "  hola, python  "
-texto.strip()          # "Hola, Python"  (quita espacios de los lados)
-texto.replace("Hola", "Adiós")
-texto.find("Python")   # Posición donde empieza (-1 si no está)''',
+print(texto.upper())          # "  HOLA, PYTHON  " (En mayúsculas)
+print(texto.lower())          # "  hola, python  " (En minúsculas)
+print(texto.strip())          # "Hola, Python"  (quita espacios de los lados)
+print(texto.lstrip())         # "Hola, Python  " (quita los espacios de la izquierda)
+print(texto.rstrip())         # "  Hola, Python" (quita los espacios de la derecha)
+print(texto.replace("Hola", "Adiós"))  # "  Adiós, Python  " (replace(viejo, nuevo))
+print(texto.find("Python"))            # 8 (Posición donde empieza, -1 si no está)''',
        language = "python",
     )
     st.markdown("##### Comprobar contenido")
@@ -104,6 +112,11 @@ print("Java" in saludo)            # False
 print(saludo.startswith("Ho"))     # True: empieza por "Ho"
 print(saludo.endswith("on"))       # True: termina en "on"
 print(saludo.endswith("Hola"))     # False''',
+        language="python",
+    )
+    st.markdown("##### Repetición")
+    st.code(
+        '''print("ab" * 3)    # ababab''',
         language="python",
     )
 
